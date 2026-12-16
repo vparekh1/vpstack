@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vpstack",
+  "version": "1.0.0",
+  "description": "Agent skills for coordinating work and checking the result independently.",
+  "author": {
+    "name": "vparekh1"
+  },
+  "homepage": "https://github.com/vparekh1/vpstack",
+  "repository": "https://github.com/vparekh1/vpstack",
+  "keywords": [
+    "agent-skills",
+    "orchestration",
+    "review",
+    "four-role"
+  ]
+}
