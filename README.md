@@ -28,6 +28,16 @@ flowchart TD
 
 The Reviewer checks **taste**, **aesthetics**, and **accuracy**. A `PASS` applies only to the version reviewed. `REVISE` sends specific issues back to the responsible Sub-Agent. `BLOCKED` tells Main what could not be verified.
 
+## Work lanes
+
+Once you request four-role, the Orchestrator automatically chooses the [work lane](skills/four-role/SKILL.md#work-lanes) for the highest-risk part of the task. Times are targets, not guarantees.
+
+- **Fast (1–3 min):** One worker makes a small, reversible, low-risk edit with targeted checks and focused review. Main tracks any pending nonmandatory suite checks by run ID.
+- **Standard (3–8 min):** A bounded revision, such as a report redesign, includes relevant regression checks before delivery.
+- **Full (10–25 min):** Broad or consequential work, such as changing access controls, gets comprehensive checks before delivery.
+
+Every lane keeps authorization limits, mandatory checks, and independent Neon High review. Changing the result requires a new `PASS`.
+
 ## Model access
 
 The default workflow needs separate sessions with Astra High, Astra Low, and Neon High. If a model is unavailable, the skill asks before substituting another. [The skill](skills/four-role/SKILL.md#run-the-roles) includes an example using Hermes and Antigravity CLI.

@@ -3,7 +3,7 @@ name: four-role
 description: Use for four-role delegation with independent review.
 metadata:
   author: vparekh1
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # four-role
@@ -28,6 +28,18 @@ Reviewer ── same findings ──► Main and Orchestrator
 2. **Orchestrator — Astra High.** Coordinate only. Divide the work into as many distinct assignments as the task needs. Give each an owner, scope, inputs, dependencies, expected output, and test. Parallelize independent tasks; serialize dependent or overlapping edits. Collect actual outputs and evidence. If integration requires editing, assign it to a Sub-Agent. Send the original brief and combined work to the Reviewer.
 3. **Sub-Agents × n — Astra Low.** Each executes one assignment, tests its work, and returns the artifact or exact location, checks run with results, and any remaining gaps to the Orchestrator. Stay within the assigned scope. Return blockers rather than changing requirements.
 4. **Reviewer — Neon High.** Review only. Inspect the actual result independently against the original brief, including rendered output for visual work. Report the same findings to Main and the Orchestrator. Identify what needs to change, where, and why. Never edit the work or assign tasks.
+
+## Work lanes
+
+Once the user activates four-role, the Orchestrator automatically selects a lane for the whole task. The highest risk wins, even in mixed work. Escalate if scope grows, uncertainty arises, or checks fail. At Full, bring unresolved issues to Main. Times are targets, not guarantees.
+
+- **Fast (1–3 min):** Small, reversible, low-risk edits. Assign one worker, run targeted checks, and focus review on the change and its immediate effects. For example, correct a caption and check it against the figure.
+- **Standard (3–8 min):** Bounded, substantive changes. Check the result and run relevant regression checks before delivery. For example, revise a report layout and inspect every affected page, or update a calculation and recheck dependent totals.
+- **Full (10–25 min):** Broad, consequential, architectural, security-sensitive, or irreversible work. Complete comprehensive checks before delivery. For example, verify a permissions redesign across roles, including denied actions.
+
+Use equivalent checks for nonsoftware artifacts: compare claims with sources, inspect rendered layouts, or reproduce an analysis from its inputs. Every lane respects authorization and all mandatory gates. Delivery requires a fresh, independent Neon High `PASS` on the exact candidate. Any change invalidates that `PASS`.
+
+**Fast follow-up:** If a full suite exists, Main ensures it starts before delivery in a monitored background run on an isolated copy of the exact revision. If monitoring is unavailable, run it synchronously or return `BLOCKED`. Only completion of nonmandatory checks may be deferred, never a known failure. Report pending checks with the run ID and track them to completion. If a check fails or tracking is lost, Main alerts the user, holds release or further rollout, and escalates for investigation. Never roll back without authorization.
 
 ## Review and revision
 
